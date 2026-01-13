@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog ESR | Grupo 7 - Obstetricia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7C3AED;
+            --primary-light: #A78BFA;
+            --secondary: #EC4899;
+            --accent: #06B6D4;
+            --dark: #1E1B4B;
+            --gray: #64748B;
+            --light: #F8FAFC;
+            --white: #FFFFFF;
+            --gradient: linear-gradient(135deg, #7C3AED 0%, #EC4899 50%, #06B6D4 100%);
+            --gradient-card: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);
+            --shadow: 0 4px 20px rgba(124, 58, 237, 0.15);
+            --shadow-lg: 0 10px 40px rgba(124, 58, 237, 0.2);
+            --radius: 16px;
+            --radius-lg: 24px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.7;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 5%;
+            z-index: 1000;
+            box-shadow: 0 1px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            background: var(--gradient-card);
+            color: white;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 5% 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            color: white;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 80px 5%;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: var(--gradient-card);
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--gray);
+        }
+
+        /* MENU GRID */
+        .menu-section {
+            background: white;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            border: 2px solid transparent;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .menu-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-card);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.8rem;
+        }
+
+        .menu-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-card p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* ARTICLES */
+        .article {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .article-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .article-tag {
+            display: inline-block;
+            background: var(--gradient-card);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .article h2 {
+            font-size: 1.6rem;
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .article-meta {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        .article h3 {
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin: 2rem 0 1rem;
+            padding-left: 1rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .article h4 {
+            font-size: 1.05rem;
+            color: var(--dark);
+            margin: 1.5rem 0 0.8rem;
+        }
+
+        .article p {
+            margin-bottom: 1rem;
+            color: #374151;
+        }
+
+        .article ul, .article ol {
+            margin: 1rem 0 1.5rem 1.5rem;
+        }
+
+        .article li {
+            margin-bottom: 0.5rem;
+            color: #374151;
+        }
+
+        /* TABLE */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border-radius: var(--radius);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: var(--gradient-card);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        tr:hover {
+            background: var(--light);
+        }
+
+        /* BOXES */
+        .info-box {
+            background: linear-gradient(135deg, #EEF2FF 0%, #FDF2F8 100%);
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 1.5rem 0;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FEE2E2 100%);
+            border-left: 4px solid #EF4444;
+            padding: 1.5rem;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 1.5rem 0;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #D1FAE5 0%, #CFFAFE 100%);
+            border-left: 4px solid #10B981;
+            padding: 1.5rem;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 1.5rem 0;
+        }
+
+        /* MYTH CARDS */
+        .myth-reality {
+            display: grid;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .myth-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .myth-card.myth {
+            border-left: 4px solid #EF4444;
+        }
+
+        .myth-card.reality {
+            border-left: 4px solid #10B981;
+        }
+
+        .myth-label {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .myth-card.myth .myth-label {
+            background: #FEE2E2;
+            color: #DC2626;
+        }
+
+        .myth-card.reality .myth-label {
+            background: #D1FAE5;
+            color: #059669;
+        }
+
+        /* QUOTE */
+        .quote {
+            background: var(--gradient);
+            color: white;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .quote p {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .quote cite {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* RESOURCES */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .resource-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-card);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.3rem;
+        }
+
+        .resource-card h4 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .resource-card p {
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .resource-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* CONTACT */
+        .contact-section {
+            background: var(--gradient);
+        }
+
+        .contact-section .section-header h2,
+        .contact-section .section-header p {
+            color: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 5% 20px;
+            text-align: center;
+        }
+
+        .footer p {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-brand {
+            font-size: 1.3rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        /* BACK TO TOP */
+        .back-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-card);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        .back-top:hover {
+            transform: translateY(-5px);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .section-header h2 {
+                font-size: 1.7rem;
+            }
+            .article {
+                padding: 1.5rem;
+            }
+            .article h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">Blog ESR</div>
+            <div class="nav-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#contenidos">Contenidos</a>
+                <a href="#anticonceptivos">Anticonceptivos</a>
+                <a href="#esi">ESI</a>
+                <a href="#embarazo">Embarazo</a>
+                <a href="#menstruacion">Menstruación</a>
+                <a href="#obstetra">Obstetra</a>
+                <a href="#recursos">Recursos</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">📚 GRUPO 7 — Carrera de Obstetricia</span>
+            <h1>Educación Sexual y Reproductiva desde la Obstetricia</h1>
+            <p>Un espacio creado para informar, desmitificar y empoderar a través del conocimiento en salud sexual y reproductiva.</p>
+            <a href="#contenidos" class="hero-btn">Explorar Contenidos →</a>
+        </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="contenidos" class="menu-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">📋 Navegación</span>
+                <h2>Contenidos del Blog</h2>
+                <p>Haz clic en cualquier tema para ir directamente</p>
+            </div>
+            <div class="menu-grid">
+                <a href="#anticonceptivos" class="menu-card">
+                    <div class="menu-icon">💊</div>
+                    <h3>Métodos Anticonceptivos</h3>
+                    <p>Guía completa sobre opciones disponibles</p>
+                </a>
+                <a href="#esi" class="menu-card">
+                    <div class="menu-icon">📖</div>
+                    <h3>Mitos y Realidades ESI</h3>
+                    <p>Derribando falsas creencias</p>
+                </a>
+                <a href="#embarazo" class="menu-card">
+                    <div class="menu-icon">👶</div>
+                    <h3>Embarazo Adolescente</h3>
+                    <p>Prevención y rol profesional</p>
+                </a>
+                <a href="#menstruacion" class="menu-card">
+                    <div class="menu-icon">🌸</div>
+                    <h3>Salud Menstrual</h3>
+                    <p>Todo sin tabúes</p>
+                </a>
+                <a href="#obstetra" class="menu-card">
+                    <div class="menu-icon">👩‍⚕️</div>
+                    <h3>Rol del Obstetra</h3>
+                    <p>Consejería profesional</p>
+                </a>
+                <a href="#recursos" class="menu-card">
+                    <div class="menu-icon">🔗</div>
+                    <h3>Recursos y Contacto</h3>
+                    <p>Enlaces útiles</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARTÍCULO 1: ANTICONCEPTIVOS -->
+    <section id="anticonceptivos">
+        <div class="container">
+            <article class="article">
+                <div class="article-header">
+                    <span class="article-tag">💊 Artículo 1</span>
+                    <h2>Métodos Anticonceptivos: Guía Completa</h2>
+                    <p class="article-meta">Grupo 7 • Obstetricia • 2025</p>
+                </div>
+
+                <h3>¿Por qué es importante hablar de anticoncepción?</h3>
+                <p>La anticoncepción permite a las personas planificar si desean tener hijos, cuántos y cuándo. Es un derecho reconocido internacionalmente y tener información correcta es fundamental para tomar decisiones responsables.</p>
+
+                <h3>Clasificación de los Métodos</h3>
+
+                <h4>1️⃣ Métodos Hormonales</h4>
+                <p>Alteran el ciclo hormonal para prevenir la ovulación.</p>
+                <ul>
+                    <li><strong>Píldoras:</strong> Toma diaria. Efectividad 91-99%</li>
+                    <li><strong>Inyectables:</strong> Mensual o trimestral. Efectividad +94%</li>
+                    <li><strong>Parche:</strong> Cambio semanal</li>
+                    <li><strong>Anillo vaginal:</strong> Mensual</li>
+                    <li><strong>Implante subdérmico:</strong> 3-5 años. Efectividad +99%</li>
+                    <li><strong>DIU hormonal:</strong> 3-5 años. Efectividad +99%</li>
+                </ul>
+
+                <h4>2️⃣ Métodos de Barrera</h4>
+                <p>Impiden físicamente que los espermatozoides lleguen al óvulo.</p>
+                <ul>
+                    <li><strong>Preservativo masculino:</strong> Único que protege contra ITS. 82-98%</li>
+                    <li><strong>Preservativo femenino:</strong> También protege contra ITS</li>
+                    <li><strong>Diafragma:</strong> Se combina con espermicida</li>
+                </ul>
+
+                <h4>3️⃣ Métodos Naturales</h4>
+                <p>Basados en el conocimiento del ciclo menstrual. Efectividad 76-88%.</p>
+                <ul>
+                    <li>Método del ritmo</li>
+                    <li>Temperatura basal</li>
+                    <li>Moco cervical</li>
+                </ul>
+
+                <h4>4️⃣ Métodos Definitivos</h4>
+                <ul>
+                    <li><strong>Ligadura de trompas:</strong> Procedimiento quirúrgico femenino</li>
+                    <li><strong>Vasectomía:</strong> Procedimiento masculino</li>
+                </ul>
+
+                <h3>📊 Cuadro Comparativo</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Método</th>
+                                <th>Efectividad</th>
+                                <th>Protege ITS</th>
+                                <th>Duración</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Implante</td><td>99.95%</td><td>No</td><td>3-5 años</td></tr>
+                            <tr><td>DIU Hormonal</td><td>99.8%</td><td>No</td><td>3-5 años</td></tr>
+                            <tr><td>DIU de Cobre</td><td>99.2%</td><td>No</td><td>10-12 años</td></tr>
+                            <tr><td>Inyectable</td><td>94-99%</td><td>No</td><td>1-3 meses</td></tr>
+                            <tr><td>Píldora</td><td>91-99%</td><td>No</td><td>Diaria</td></tr>
+                            <tr><td>Preservativo</td><td>82-98%</td><td>Sí ✓</td><td>Cada uso</td></tr>
+                            <tr><td>Naturales</td><td>76-88%</td><td>No</td><td>Continuo</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>🆘 Anticoncepción de Emergencia</h3>
+                <div class="warning-box">
+                    <p><strong>La "pastilla del día después" es un método de RESPALDO, no un anticonceptivo regular.</strong></p>
+                    <p>Funciona retrasando la ovulación. NO es abortiva. Tomar lo antes posible, idealmente en las primeras 72 horas.</p>
+                </div>
+
+                <div class="quote">
+                    <p>"Elegir un método anticonceptivo es una decisión personal. Consulta con un profesional de salud para recibir asesoría personalizada."</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ARTÍCULO 2: ESI -->
+    <section id="esi" style="background: var(--light);">
+        <div class="container">
+            <article class="article">
+                <div class="article-header">
+                    <span class="article-tag">📖 Artículo 2</span>
+                    <h2>Educación Sexual Integral: Mitos y Realidades</h2>
+                    <p class="article-meta">Grupo 7 • Obstetricia • 2025</p>
+                </div>
+
+                <h3>¿Qué es la ESI?</h3>
+                <p>La Educación Sexual Integral es un proceso de enseñanza que aborda aspectos cognitivos, emocionales, físicos y sociales de la sexualidad. <strong>No se limita a relaciones sexuales</strong>; incluye respeto, autoestima, derechos humanos e igualdad de género.</p>
+
+                <h3>✅ Beneficios Comprobados</h3>
+                <div class="success-box">
+                    <ul>
+                        <li>✓ Retrasa el inicio de relaciones sexuales</li>
+                        <li>✓ Aumenta uso de anticonceptivos</li>
+                        <li>✓ Disminuye embarazos adolescentes</li>
+                        <li>✓ Reduce transmisión de ITS</li>
+                        <li>✓ Previene abuso sexual infantil</li>
+                        <li>✓ Promueve relaciones respetuosas</li>
+                    </ul>
+                </div>
+
+                <h3>🔴 MITOS vs ✅ REALIDADES</h3>
+
+                <div class="myth-reality">
+                    <div class="myth-card myth">
+                        <span class="myth-label">🔴 MITO</span>
+                        <p><strong>"La ESI promueve la promiscuidad"</strong></p>
+                    </div>
+                    <div class="myth-card reality">
+                        <span class="myth-label">✅ REALIDAD</span>
+                        <p>Los estudios demuestran lo contrario. La ESI puede retrasar el inicio sexual. <strong>La ignorancia, no el conocimiento, pone en riesgo.</strong></p>
+                    </div>
+                </div>
+
+                <div class="myth-reality">
+                    <div class="myth-card myth">
+                        <span class="myth-label">🔴 MITO</span>
+                        <p><strong>"No es necesario hablar de sexo en la infancia"</strong></p>
+                    </div>
+                    <div class="myth-card reality">
+                        <span class="myth-label">✅ REALIDAD</span>
+                        <p>La ESI adaptada a cada edad enseña sobre el cuerpo, límites personales e identificación de abuso. <strong>Es fundamental para prevenir el abuso sexual infantil.</strong></p>
+                    </div>
+                </div>
+
+                <div class="myth-reality">
+                    <div class="myth-card myth">
+                        <span class="myth-label">🔴 MITO</span>
+                        <p><strong>"La ESI va contra los valores familiares"</strong></p>
+                    </div>
+                    <div class="myth-card reality">
+                        <span class="myth-label">✅ REALIDAD</span>
+                        <p>La ESI <strong>complementa</strong> la educación familiar, no la reemplaza. Proporciona información científica mientras la familia transmite sus valores.</p>
+                    </div>
+                </div>
+
+                <div class="myth-reality">
+                    <div class="myth-card myth">
+                        <span class="myth-label">🔴 MITO</span>
+                        <p><strong>"Solo debe hablarse de abstinencia"</strong></p>
+                    </div>
+                    <div class="myth-card reality">
+                        <span class="myth-label">✅ REALIDAD</span>
+                        <p>Los programas solo de abstinencia <strong>no han demostrado efectividad</strong>. La educación integral es significativamente más efectiva.</p>
+                    </div>
+                </div>
+
+                <h3>💚 Lo que la ESI SÍ Promueve</h3>
+                <ul>
+                    <li>💚 Respeto a uno mismo y a los demás</li>
+                    <li>💚 Conocimiento del propio cuerpo</li>
+                    <li>💚 Habilidades para establecer límites</li>
+                    <li>💚 Identificación de situaciones de riesgo</li>
+                    <li>💚 Igualdad de género</li>
+                    <li>💚 Prevención de violencia</li>
+                    <li>💚 Toma de decisiones responsables</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <!-- ARTÍCULO 3: EMBARAZO ADOLESCENTE -->
+    <section id="embarazo">
+        <div class="container">
+            <article class="article">
+                <div class="article-header">
+                    <span class="article-tag">👶 Artículo 3</span>
+                    <h2>Prevención del Embarazo Adolescente</h2>
+                    <p class="article-meta">Grupo 7 • Obstetricia • 2025</p>
+                </div>
+
+                <h3>📊 Estadísticas Importantes</h3>
+                
+                <div class="warning-box">
+                    <h4>🌍 A nivel mundial:</h4>
+                    <ul>
+                        <li>12 millones de adolescentes (15-19 años) dan a luz cada año</li>
+                        <li>Las complicaciones del embarazo son la principal causa de muerte en adolescentes</li>
+                    </ul>
+                    <h4>🇪🇨 En Ecuador:</h4>
+                    <ul>
+                        <li>2 de cada 10 embarazos ocurren en adolescentes</li>
+                        <li>Una de las tasas más altas de la región</li>
+                    </ul>
+                </div>
+
+                <h3>🔍 Factores de Riesgo</h3>
+                
+                <h4>Factores Individuales:</h4>
+                <ul>
+                    <li>Inicio temprano de actividad sexual</li>
+                    <li>Falta de información sobre anticoncepción</li>
+                    <li>Baja autoestima</li>
+                    <li>Deserción escolar</li>
+                </ul>
+
+                <h4>Factores Familiares:</h4>
+                <ul>
+                    <li>Falta de comunicación familiar</li>
+                    <li>Antecedentes de embarazo adolescente</li>
+                    <li>Hogares disfuncionales</li>
+                </ul>
+
+                <h4>Factores Sociales:</h4>
+                <ul>
+                    <li>Pobreza y falta de oportunidades</li>
+                    <li>Limitado acceso a servicios de salud</li>
+                    <li>Violencia de género</li>
+                    <li>Ausencia de educación sexual integral</li>
+                </ul>
+
+                <h3>💔 Consecuencias</h3>
+                <div class="info-box">
+                    <p><strong>Médicas:</strong> Mayor riesgo de preeclampsia, anemia, parto prematuro, bajo peso al nacer.</p>
+                    <p><strong>Sociales:</strong> Abandono escolar, limitadas oportunidades laborales, perpetuación de pobreza.</p>
+                    <p><strong>Emocionales:</strong> Depresión, ansiedad, proyectos de vida truncados.</p>
+                </div>
+
+                <h3>👩‍⚕️ El Papel del Obstetra</h3>
+                <ol>
+                    <li><strong>Charlas educativas</strong> en escuelas y comunidades</li>
+                    <li><strong>Consulta amigable</strong> donde los jóvenes no sean juzgados</li>
+                    <li><strong>Acceso a anticonceptivos</strong> de manera confidencial</li>
+                    <li><strong>Detección de riesgos</strong> como violencia o abuso</li>
+                    <li><strong>Acompañamiento continuo</strong></li>
+                </ol>
+
+                <div class="success-box">
+                    <h4>📞 Líneas de Ayuda en Ecuador:</h4>
+                    <ul>
+                        <li>🏫 DECE en instituciones educativas</li>
+                        <li>🏥 Centros de salud del MSP</li>
+                        <li>📱 Línea 171 para orientación</li>
+                    </ul>
+                </div>
+
+                <div class="quote">
+                    <p>"El embarazo adolescente es prevenible. Con educación y acceso a servicios de salud, podemos cambiar estas estadísticas."</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ARTÍCULO 4: SALUD MENSTRUAL -->
+    <section id="menstruacion" style="background: var(--light);">
+        <div class="container">
+            <article class="article">
+                <div class="article-header">
+                    <span class="article-tag">🌸 Artículo 4</span>
+                    <h2>Salud Menstrual: Sin Tabúes</h2>
+                    <p class="article-meta">Grupo 7 • Obstetricia • 2025</p>
+                </div>
+
+                <h3>🔬 ¿Qué es el Ciclo Menstrual?</h3>
+                <p>Proceso mensual mediante el cual el cuerpo se prepara para un posible embarazo. Si no hay fecundación, el endometrio se desprende como sangrado menstrual.</p>
+
+                <div class="info-box">
+                    <ul>
+                        <li><strong>Duración del ciclo:</strong> 21-35 días (promedio: 28)</li>
+                        <li><strong>Duración del sangrado:</strong> 2-7 días</li>
+                        <li><strong>Cantidad:</strong> 30-80 ml por ciclo</li>
+                    </ul>
+                </div>
+
+                <h3>📅 Las 4 Fases</h3>
+                <ol>
+                    <li><strong>Fase Menstrual (Días 1-5):</strong> Sangrado. Normal sentir cólicos y cansancio.</li>
+                    <li><strong>Fase Folicular (Días 1-13):</strong> Los ovarios maduran folículos. Estrógenos aumentan.</li>
+                    <li><strong>Ovulación (Día 14):</strong> Se libera el óvulo. Mayor fertilidad.</li>
+                    <li><strong>Fase Lútea (Días 15-28):</strong> Si no hay fecundación, hormonas bajan. Puede haber SPM.</li>
+                </ol>
+
+                <h3>✅ ¿Qué es Normal?</h3>
+                <div class="success-box">
+                    <ul>
+                        <li>✓ Variaciones en duración (21-35 días)</li>
+                        <li>✓ Diferente intensidad cada mes</li>
+                        <li>✓ Pequeños coágulos</li>
+                        <li>✓ Color rojo brillante a marrón oscuro</li>
+                        <li>✓ Cólicos leves a moderados</li>
+                        <li>✓ Ciclos irregulares los primeros años</li>
+                    </ul>
+                </div>
+
+                <h3>⚠️ Consulta si:</h3>
+                <div class="warning-box">
+                    <ul>
+                        <li>Sangrado muy abundante (cambiar toalla cada hora)</li>
+                        <li>Ciclos menores a 21 o mayores a 35 días</li>
+                        <li>Ausencia por más de 3 meses</li>
+                        <li>Dolor que no cede con analgésicos</li>
+                        <li>Sangrado entre períodos</li>
+                    </ul>
+                </div>
+
+                <h3>🧴 Productos de Higiene</h3>
+                <ul>
+                    <li><strong>Toallas:</strong> Desechables o reutilizables</li>
+                    <li><strong>Tampones:</strong> Cambiar cada 4-6 horas máximo</li>
+                    <li><strong>Copa menstrual:</strong> Reutilizable, ecológica, hasta 12 horas</li>
+                    <li><strong>Ropa interior absorbente:</strong> Cómoda para flujo ligero</li>
+                </ul>
+
+                <h3>🚫 Derribando Mitos</h3>
+                <div class="myth-reality">
+                    <div class="myth-card myth">
+                        <p><strong>❌ "No debes bañarte durante la menstruación"</strong></p>
+                        <p>✅ FALSO: Puedes y debes bañarte normalmente.</p>
+                    </div>
+                    <div class="myth-card myth">
+                        <p><strong>❌ "No puedes hacer ejercicio"</strong></p>
+                        <p>✅ FALSO: El ejercicio moderado puede aliviar cólicos.</p>
+                    </div>
+                    <div class="myth-card myth">
+                        <p><strong>❌ "Los tampones rompen la virginidad"</strong></p>
+                        <p>✅ FALSO: Los tampones no afectan la virginidad.</p>
+                    </div>
+                </div>
+
+                <div class="quote">
+                    <p>"La menstruación es un proceso natural que no debería ser motivo de vergüenza. Conocer tu cuerpo es el primer paso para cuidarlo."</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ARTÍCULO 5: ROL DEL OBSTETRA -->
+    <section id="obstetra">
+        <div class="container">
+            <article class="article">
+                <div class="article-header">
+                    <span class="article-tag">👩‍⚕️ Artículo 5</span>
+                    <h2>El Rol del Obstetra en la Consejería</h2>
+                    <p class="article-meta">Grupo 7 • Obstetricia • 2025</p>
+                </div>
+
+                <h3>Más que Atender Partos</h3>
+                <p>El profesional en obstetricia es especialista en <strong>salud sexual y reproductiva a lo largo de toda la vida</strong>. La consejería es una de nuestras funciones más importantes.</p>
+
+                <h3>💬 ¿Qué es la Consejería?</h3>
+                <p>Un proceso de comunicación donde se brinda información, orientación y apoyo para tomar decisiones sobre sexualidad y reproducción. <strong>No se trata de imponer conductas</strong>, sino de dar herramientas para decidir de manera informada.</p>
+
+                <h3>🔑 Principios Fundamentales</h3>
+                <div class="info-box">
+                    <ol>
+                        <li><strong>Confidencialidad:</strong> Todo es confidencial.</li>
+                        <li><strong>No juicio:</strong> Respeto absoluto.</li>
+                        <li><strong>Autonomía:</strong> Tú decides sobre tu cuerpo.</li>
+                        <li><strong>Empatía:</strong> Atención humana y cálida.</li>
+                        <li><strong>Información basada en evidencia:</strong> Respaldo científico.</li>
+                    </ol>
+                </div>
+
+                <h3>📋 Casos Frecuentes</h3>
+                <ul>
+                    <li><strong>💊 Anticonceptivos:</strong> "¿Cuál método es mejor para mí?"</li>
+                    <li><strong>💕 Primera relación:</strong> Preparación emocional, protección, consentimiento.</li>
+                    <li><strong>🦠 ITS:</strong> Síntomas, pruebas, tratamiento.</li>
+                    <li><strong>🤰 Embarazo no planificado:</strong> Apoyo y opciones.</li>
+                    <li><strong>⚠️ Violencia sexual:</strong> Contención y derivación.</li>
+                </ul>
+
+                <h3>✅ Tus Derechos</h3>
+                <div class="success-box">
+                    <ul>
+                        <li>✓ Ser atendido/a con respeto y dignidad</li>
+                        <li>✓ Recibir información completa</li>
+                        <li>✓ Que respeten tu privacidad</li>
+                        <li>✓ Tomar tus propias decisiones</li>
+                        <li>✓ No ser discriminado/a</li>
+                        <li>✓ Acceder a servicios de salud sexual</li>
+                    </ul>
+                </div>
+
+                <div class="quote">
+                    <p>"Como profesionales de la obstetricia, estamos aquí para acompañarte. No tengas miedo de consultar."</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- RECURSOS -->
+    <section id="recursos" style="background: var(--light);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">🔗 Recursos</span>
+                <h2>Enlaces y Material Educativo</h2>
+                <p>Fuentes confiables para ampliar tu información</p>
+            </div>
+
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">🏛️</div>
+                    <h4>OMS</h4>
+                    <p>Organización Mundial de la Salud</p>
+                    <a href="https://www.who.int/es" target="_blank" class="resource-link">Visitar →</a>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">🌎</div>
+                    <h4>OPS</h4>
+                    <p>Organización Panamericana de la Salud</p>
+                    <a href="https://www.paho.org/es" target="_blank" class="resource-link">Visitar →</a>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">🇪🇨</div>
+                    <h4>MSP Ecuador</h4>
+                    <p>Ministerio de Salud Pública</p>
+                    <a href="https://www.salud.gob.ec" target="_blank" class="resource-link">Visitar →</a>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">👶</div>
+                    <h4>UNFPA</h4>
+                    <p>Fondo de Población ONU</p>
+                    <a href="https://www.unfpa.org" target="_blank" class="resource-link">Visitar →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="contact-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contacto</h2>
+                <p>¿Tienes preguntas? Escríbenos</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h4>Correo</h4>
+                    <p>grupo7.obstetricia@universidad.edu.ec</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">🎓</div>
+                    <h4>Institución</h4>
+                    <p>Carrera de Obstetricia</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">👥</div>
+                    <h4>Equipo</h4>
+                    <p>Grupo 7 - Estudiantes</p>
+                </div>
+            </div>
+
+            <div class="quote" style="margin-top: 2rem; background: rgba(255,255,255,0.15);">
+                <p>"La información salva vidas. Consulta siempre con un profesional de salud."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-brand">Blog ESR - Grupo 7</div>
+        <p>Carrera de Obstetricia • Asignatura: TIC • 2025</p>
+        <p style="margin-top: 1rem; font-size: 0.85rem;">"La educación es el arma más poderosa para cambiar el mundo." — Nelson Mandela</p>
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <a href="#inicio" class="back-top">↑</a>
+
+</body>
+</html>
